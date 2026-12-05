@@ -2,6 +2,8 @@
 
 Direction D: visuo-tactile material recognition that still works when one sense fails. The stakeholder is robotic waste sorting (Recycleye, AMP Robotics). The proof of concept is a documented subset of Touch and Go (Yang et al., NeurIPS 2022, CC BY), not a plant deployment.
 
+The pitch is written in `role6/stakeholder_research.md`, and the video follows `role6/storyboard.md`. Two plant failures: the camera cannot see (crushed, dirty, overlapping, gripper in frame), or it sees and still cannot tell (visible light, a lookalike polymer). Touch is the backup when the picture is bad. The camera answer remains when the fingertip never makes contact. Recycleye’s 15% to 3% contamination, their picks per minute, AMP’s up to 80 a minute and up to 99%, the Virginia +10%, and AMP’s estimate of more than USD 200 billion unrecovered are their reports about their cameras. They are not metrics from this repo. Zhang et al.’s about $50 is their estimate for one ViTacTip, not a sorting cell and not the GelSight in Touch and Go.
+
 ## Team
 
 - Jad Merzouki — role 6, stakeholder and video

@@ -73,4 +73,17 @@ Video under 5:00. Code zip with `TRAIN=False`, loading saved weights. No raw dat
 - Khurana, Wei and Zhang, ICRA 2026, arXiv:2512.01908. Same limit: clean lab, objects seen in training.
 - Yang et al., Touch and Go, NeurIPS 2022. The dataset. Licence CC BY.
 
-The project question is whether a fused ResNet-18 still recognises material when one sense fails, on objects held out by video, after training with modality dropout. Company figures in `role6/stakeholder_research.md` are quoted from Recycleye, AMP Robotics, and the papers. They are not scores from this model.
+The project question is whether a fused ResNet-18 still recognises material when one sense fails, on objects held out by video, after training with modality dropout.
+
+## Stakeholder wording
+
+`role6/stakeholder_research.md` is the source for the pitch. `role6/storyboard.md` is the source for what is said on camera. Do not invent a third version.
+
+Two failures, used in the same words everywhere:
+
+- The camera cannot see: crushed, dirty, overlapping, or the gripper in frame. Tests: darken, blur, occlusion.
+- The camera sees and still cannot tell: visible light, a lookalike polymer. Touch helps when the two materials do not feel the same. A pair that looks alike and feels alike is the limit, and the confusion matrix is where that is said.
+
+Camera-only is the plant today. Touch is the backup. If the fingertip never makes contact, the camera answer remains. That is modality dropout, not a second model.
+
+Recycleye’s 15% to 3% contamination, their picks per minute, AMP’s up to 80 a minute and up to 99%, the Virginia +10%, and AMP’s estimate of more than USD 200 billion unrecovered are reports about their cameras. Zhang et al.’s about $50 is their estimate for one ViTacTip. None of these are scores from this repo. Do not write them into a results table, a chart title, or a notebook output.

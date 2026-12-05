@@ -33,6 +33,20 @@ Macro F1 is the unweighted mean of per-class F1 for classes that appear in `y_tr
 
 An optional `condition` column (`clean`, `dark`, `blur`, `occlusion`, `touch_missing`, or the level names role 4 actually uses) makes one block per stress-test setting. That is how this table sits next to role 4’s chart: the chart is accuracy as the camera gets worse; this table says whether the remaining accuracy is coming from touch.
 
+## What a bucket means on the belt
+
+The counts follow the rules above. The words in the video follow `stakeholder_research.md`. Company purity figures, picks per minute, and the USD 200 billion estimate are not outputs of this script.
+
+| Bucket, on a fusion-correct example | Plant sentence |
+| --- | --- |
+| `touch_necessary` | The camera could not see, or the picture was a poor match, and touch kept the material. Crushed, dirty, overlapping, gripper in frame, or a lookalike that does not feel the same. |
+| `camera_necessary` | Touch was not what saved it. The fingertip missed, and the camera answer remained. |
+| `either_sufficient` | Either sense was enough. The model is not depending on one branch. |
+| `both_required` | Neither sense was enough alone. |
+| `fusion_wrong` | The fused answer was already wrong. If the confused materials look alike and feel alike, that is the bioplastic limit: touch may not save it. Say so. Do not describe that row as a success of the gripper check. |
+
+`dark`, `blur`, and `occlusion` are the “camera cannot see” conditions. `touch_missing` is the missed grasp. A rise in `touch_necessary` as the camera gets worse is the result the stakeholder section is waiting on. A rise in `camera_necessary` under those same conditions means the model is still ignoring touch.
+
 ## Export
 
 UTF-8 CSV, one row per test example per condition:

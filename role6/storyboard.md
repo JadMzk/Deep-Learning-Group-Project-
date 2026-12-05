@@ -90,6 +90,8 @@ Cover:
 
 On screen: name, Robustness. The key chart for most of the segment. Accuracy on the vertical axis, camera degradation on the horizontal, one line per model: camera-only, touch-only, fusion, fusion with dropout. Touch-only is flat, because we did not degrade the camera for that line; say so, or the flat line looks like a bug.
 
+Name the lines as the plant pains, then read the values. Blur and occlusion are “the camera cannot see” (crushed, dirty, overlapping; the Southwark gripper in frame). A missing touch image is the other branch: the fingertip never made contact, so the camera answer has to remain.
+
 Cover, pointing at the lines:
 
 - As the camera goes from clean to dark (and, if time, blur and occlusion), camera-only falls from [a%] to [b%].
@@ -98,32 +100,37 @@ Cover, pointing at the lines:
 - One unseen-object sentence: these points are the video-held-out test set, not a reshuffle of training objects.
 - If touch noise or a missing touch image was run, one clause: with the camera clean and the touch removed, dropout fusion lands at [e%], next to the camera-only line.
 
+The sentence this chart is allowed to support: fusion with dropout falls more slowly than the camera-only line, on objects held out by video. It does not support a plant payback, a purity percentage, or a picks-per-minute claim.
+
 Read the numbers off the chart. Do not round them differently from the axis labels.
 
 ## 7. Role 5 — demo and what it gets wrong — 3:35–4:20 (45 s)
 
 On screen: name, Evaluation. The demo clip, then one confusion matrix or two failure stills.
 
-Demo, about 20 seconds: one test touch. The camera image darkens in steps. Three predictions update, green if correct, red if wrong. Prefer a clip where camera-only goes red and dropout fusion stays green. If no such test example exists, show the true failure and say so.
+Demo, about 20 seconds: one test touch, played as the Southwark pick. The gripper covers the camera, or the frame darkens. Three predictions update, green if correct, red if wrong. Prefer a clip where camera-only goes red and dropout fusion stays green, which is touch keeping the material the camera lost. If no such test example exists, show the true failure and say so.
 
 Then two failure cases, named:
 
-- A pair of materials the matrix confuses: [material A] read as [material B], [count] times. One sentence on why (look alike, or feel alike).
-- A case where removing one sense flips a correct fusion answer. That case comes from role 6’s table; role 5 points at the still.
+- A pair of materials the matrix confuses: [material A] read as [material B], [count] times. Say whether they look alike, feel alike, or both. The limit from the stakeholder note: a pair that looks alike and feels alike, the bioplastic case, is the one touch may not save. If that is the pair on screen, say so.
+- A case where removing one sense flips a correct fusion answer. That case comes from role 6’s table; role 5 points at the still. Touch-necessary is the blocked camera. Camera-necessary is the missed grasp.
 
 State accuracy and macro F1 for the model the demo uses, the same figures as role 3 or 4, whichever model is on screen.
 
 ## 8. Role 6 — funder close — 4:20–4:35 (15 s)
 
-On screen: Jad Merzouki, Stakeholder. A single line of text under the speaker, sourced:
+On screen: Jad Merzouki, Stakeholder. Two sourced lines, stacked:
 
-ViTacTip sensor, authors’ estimate about $50 (Zhang et al., T-RO 2025). Commercial force sensors $3,000–$5,000 in the same paper.
+- Recycleye fibre line, their report: contamination 15% to 3%. Their camera robot, not our model.
+- ViTacTip, authors’ estimate about $50 (Zhang et al., T-RO 2025). Force sensors in that paper $3,000–$5,000.
 
 Say, in substance:
 
-A wrong material in the bale is what the plant pays for: Recycleye’s own fibre-line report goes from 15% contamination to 3%. The sensor in our reading-list paper is estimated at about $50. The model you just saw is the check that uses touch when the camera cannot see.
+Recycleye’s own vision robot is what they report taking that fibre line from 15% contamination to 3%. A wrong material is what the bale is worth, at their plant and at AMP, where a buyer can reject the load. The fingertip in the reading-list paper is estimated at about $50. The network you just saw uses touch when the camera cannot see, and keeps the camera answer when the fingertip never lands.
 
-Do not say we installed that sensor, and do not say $50 is the cost of the GelSight in Touch and Go.
+If the 15 seconds overrun, cut the $50 line before the attribution. The attribution is the line that stops a marker treating their purity figure as ours.
+
+Do not say we installed that sensor. Do not say $50 is the cost of the GelSight in Touch and Go. Do not put AMP’s 80 picks a minute, 99% accuracy, Virginia +10%, or the USD 200 billion estimate in this sentence unless the source is on screen and the words “their report” are spoken. The close as written leaves those AMP figures out.
 
 ## 9. Closing card — 4:35–4:45 (10 s)
 
@@ -143,8 +150,11 @@ Credits, small but readable:
 - Zhang, Fan, Lin, Li, Cong, Liu, Lepora, Luo, IEEE T-RO 2025, arXiv:2501.02303
 - Khurana, Wei, Zhang, ICRA 2026, arXiv:2512.01908
 - Yang et al., Touch and Go, NeurIPS 2022, CC BY
-- Recycleye fibre-line and Southwark pages, for the belt still and the 15% to 3% line
-- Ellen MacArthur Foundation, AMP Robotics case, only if that still is used
+- Recycleye fibre-line page, for the belt still and the 15% to 3% line
+- Recycleye Southwark page, for the silicon gripper
+- TechFinitive interview, for the lookalike-polymer line in the opening
+- Circular Online, only if the “camera sees only what it is pointed at” line is spoken
+- Ellen MacArthur Foundation, AMP Robotics case, only if an AMP still or figure is on screen
 
 ## Edit rules to check before anyone records
 
@@ -164,4 +174,4 @@ Credits, small but readable:
 | 3 | Method diagram; clean-test numbers for both fusion models | Fusion segment |
 | 4 | Accuracy-versus-degradation chart, one line per model | Robustness segment |
 | 5 | Demo clip; confusion matrix; two failure stills | Demo segment |
-| 6 | Belt still with credit; $50 line with the paper citation; which-sense counts once `role6/which_sense.py` has a real predictions file | Opening and close |
+| 6 | Belt still and Southwark gripper still, each credited; on-screen label that 15% to 3% is Recycleye’s camera robot; $50 line with the paper citation; which-sense counts once `role6/which_sense.py` has a real predictions file | Opening (two pains) and close |
