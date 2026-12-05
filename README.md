@@ -23,7 +23,7 @@ The owner invites Raphaël Dery, Pablo Pena Balet, Francisco Rato, Luis Henrich-
 | `role2-baselines/` | Camera-only, touch-only, shared training script | to assign |
 | `role3-fusion/` | Two-branch fusion and modality dropout | to assign |
 | `role4-robustness/` | Darken, blur, occlusion, touch noise | to assign |
-| `role5-evaluation/` | Metrics, confusion matrices, demo clip | to assign |
+| `role5-evaluation/` | Metrics, confusion matrices, demo clip | Pablo Pena Balet |
 | `role6/` | Stakeholder, storyboard, which-sense analysis | Jad Merzouki |
 
 Read `AGENTS.md` before editing. One person, one role folder.
