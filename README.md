@@ -8,7 +8,7 @@ The pitch is written in `role6/stakeholder_research.md`, and the video follows `
 
 - Jad Merzouki — role 6, stakeholder and video
 - Raphaël Dery — role to assign
-- Pablo Pena Balet — role to assign
+- Pablo Pena Balet — role 5
 - Francisco Rato — role to assign
 - Luis Henrich-Bandis — role to assign
 - Harshil Patel — role to assign
