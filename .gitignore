@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Checkpoints. Saved weights stay local; the submission zip loads them with TRAIN=False.
+*.pt
+*.pth
+*.ckpt
+
+# Raw data and large datasets. Touch and Go images are CC BY and stay off git.
+data/
+datasets/
+raw/
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Course PDFs. This repo is public. They are lecturer material, and the reading
+# brief contains figures taken from papers, so they stay on disk only.
+Part_B_Topic_Proposal.pdf
+Part_B_Direction_D_Reading_Brief.pdf
+DL_Final_Project_Briefing*.pdf
